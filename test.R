@@ -9,7 +9,7 @@ library(DBI)
 con <- dbConnect(RMariaDB::MariaDB(),
                  host = "127.0.0.1", port = 3306,
                  user = "root",
-                 password = rstudioapi::askForPassword("MySQL-kode"),
+                 password = Sys.getenv("localpw"),
                  dbname = "minibasen")
 
 dbListTables(con)  
@@ -43,3 +43,6 @@ for (bil in biler) {
   )  
   minibase <- rbind(minibase, tempdf)
 }
+
+dbWriteTable(con, "minibasen", minibase)
+
